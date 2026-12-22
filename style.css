@@ -30,6 +30,11 @@ html,body{margin:0;padding:0;background:#060606;}
   box-sizing: border-box;
 }
 
+.tso a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
 /* film grain + vignette over everything */
 .tso::after {
   content: "";
@@ -219,6 +224,7 @@ html,body{margin:0;padding:0;background:#060606;}
 .tso-hero {
   position: relative;
   min-height: 100svh;
+  padding-top: 76px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -278,30 +284,51 @@ html,body{margin:0;padding:0;background:#060606;}
   align-items: center;
   gap: 14px;
   padding: 17px 30px;
-  color: var(--ink);
-  background: var(--gold);
+  color: var(--paper);
+  background: transparent;
+  border: 1px solid rgba(201, 162, 39, 0.55);
   text-decoration: none;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
-  box-shadow: 0 14px 34px -18px rgba(201, 162, 39, 0.9);
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
 }
-.tso-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 44px -16px rgba(201, 162, 39, 0.85);
+.tso-btn:not(.ghost):focus-visible {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 14px 34px -18px rgba(201, 162, 39, 0.9);
 }
 .tso-btn.ghost {
   background: transparent;
   color: var(--paper);
-  border: 1px solid var(--line);
+  border-color: var(--line);
   box-shadow: none;
 }
-.tso-btn.ghost:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+@media (hover: hover) and (pointer: fine) {
+  .tso-btn:not(.ghost):hover {
+    color: var(--ink);
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 20px 44px -16px rgba(201, 162, 39, 0.85);
+  }
+  .tso-btn.ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .tso-btn:hover {
+    transform: translateY(-3px);
+  }
+}
+.tso-btn:focus-visible {
+  transform: translateY(-3px);
 }
 
 .tso-hero-meta {
@@ -765,6 +792,31 @@ html,body{margin:0;padding:0;background:#060606;}
 }
 
 @media (max-width: 620px) {
+  .tso-nav {
+    height: auto;
+    min-height: 76px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    padding: 12px 14px;
+  }
+  .tso-nav .tso-logo {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+  }
+  .tso-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+  }
+  .tso-links a {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+  .tso-hero {
+    padding-top: 76px;
+  }
   .tso-grid {
     grid-template-columns: 1fr;
   }
@@ -799,5 +851,11 @@ html,body{margin:0;padding:0;background:#060606;}
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-height: 560px) {
+  .tso-scroll {
+    display: none;
   }
 }
